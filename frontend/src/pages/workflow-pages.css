@@ -1,0 +1,21 @@
+.workflow-card{margin-bottom:18px;overflow-x:auto}
+.workflow-card h3{font:700 14px Manrope;margin:0 0 15px;color:#213650}
+.workflow-card table{min-width:720px}
+.workflow-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.workflow-toolbar>input,.workflow-toolbar>select,.ocr-review input{min-height:36px;border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:#465a75;background:#fff}
+.workflow-toolbar>input:first-child{flex:1}
+.workflow-toolbar>label{display:flex;align-items:center;gap:8px;color:#718096;font-size:11px}
+.workflow-toolbar .button{white-space:nowrap}
+.workflow-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.workflow-actions .button{font-size:11px}
+.workflow-notice{margin:0 0 14px;padding:10px 12px;border:1px solid #cfe9dd;border-radius:6px;background:#effaf5;color:#237b5c;font-size:11px}
+.workflow-notice.error{border-color:#f1d3d5;background:#fff4f4;color:#a33d45}
+.workflow-help{font-size:10px;color:#8b98a8;margin:8px 0 0;line-height:1.5}
+.ocr-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0}
+.ocr-review>b,.ocr-review>.button,.ocr-review>.badge{grid-column:1/-1}
+.ocr-review label{display:grid;gap:5px;color:#718096;font-size:10px;text-transform:capitalize}
+.ocr-review input{width:100%;font-size:11px}
+.workflow-card .empty-state{padding:28px}
+.workflow-card td .button{padding:6px 9px;font-size:10px}
+button:disabled,.button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.workflow-toolbar{align-items:stretch}.workflow-toolbar>*{width:100%}.ocr-review{grid-template-columns:1fr}}

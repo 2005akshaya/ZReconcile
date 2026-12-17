@@ -1,0 +1,18 @@
+.access-shell {display:grid;place-items:center;min-height:100dvh;padding:24px 14px;background:linear-gradient(140deg,#edf4ff,#f8fafc)}
+.account.card {width:100%;max-width:480px;padding:clamp(20px,4vw,34px);overflow-wrap:anywhere}
+.account-brand,.account-links {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.account-brand {font:800 17px Manrope;margin-bottom:26px}
+.account-brand span {color:white}
+.account h1 {font:800 25px Manrope;margin-bottom:6px}
+.account p,.account small {color:#52637a}
+.account form,.account label {display:grid;gap:8px;min-width:0}
+.account form {gap:15px;margin:20px 0}
+.account label {font-weight:600;font-size:13px}
+.account input,.account select {border:1px solid #c8d5e7;border-radius:8px;min-width:0;width:100%;padding:11px;color:#14243b;background:white;font-size:15px}
+.account .button {min-height:43px;font-size:14px}
+.account-links {justify-content:space-between}
+.account-links button {background:none;color:#185bc8;padding:6px 0;font-size:13px}
+.account [role=alert] {color:#a33d45}
+.account [role=status] {color:#12704e}
+.invite-box {padding:16px;background:#f1f6ff;border-radius:9px}
+.invite-box p {margin:12px 0}

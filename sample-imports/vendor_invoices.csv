@@ -1,0 +1,4 @@
+invoice_number,vendor_name,invoice_date,due_date,amount,currency
+TEST-V001,Stone Desk Supplies,2026-04-01,2026-04-15,1800,INR
+TEST-V002,Cloud Lodge,2026-04-10,2026-04-25,65,USD
+TEST-V003,Green Cable,2026-05-01,2026-05-15,2400,INR

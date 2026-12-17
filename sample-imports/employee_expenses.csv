@@ -1,0 +1,6 @@
+employee_name,expense_date,description,amount,currency
+Demo Employee A,2026-04-03,Airport taxi,810,INR
+Demo Employee B,2026-04-08,Client lunch,1520,INR
+Demo Employee C,2026-04-20,Printer supplies,490,INR
+Demo Employee A,2026-05-05,Train ticket,1250,INR
+Demo Employee B,2026-05-08,Conference pass,120,USD

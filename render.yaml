@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: z-reconcile-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: python -m app.manage upgrade
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ZRECONCILE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: ZRECONCILE_ORIGINS
+        sync: false
+      - key: ZRECONCILE_DATASET_COMPANY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash

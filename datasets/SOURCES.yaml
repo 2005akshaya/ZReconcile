@@ -1,0 +1,107 @@
+schema_version: 1
+project: Z-Reconcile
+status: planned_not_downloaded
+verification_basis: user-provided dataset verification dated 2026-12-16
+global_license_notes:
+  - "MIT, Apache-2.0, and CC0 are generally compatible with commercial reuse, subject to their conditions."
+  - "Preserve license notices, attribution, and generator provenance."
+  - "Verify that a generator's license covers generated outputs before redistribution."
+  - "No source files are included by this manifest; all entries are planned / not downloaded."
+categories:
+  bank_statements:
+    status: planned_not_downloaded
+    source: "Hugging Face — AgamiAI, Indian Bank Statement Synthetic Dataset"
+    source_url: null
+    license: Apache-2.0
+    synthetic: true
+    attribution: "AgamiAI; retain the dataset's Apache-2.0 notice and source attribution."
+    expected_files:
+      - bank_statements.pdf
+      - bank_transactions.json
+    formats: [PDF, JSON]
+    intended_use: "OCR, statement parsing, transaction normalization, and balance validation."
+    notes:
+      - "The verification identified scanned PDFs, digital JSON statement data, and transaction/balance information."
+      - "An additional synthetic bank statement corpus was noted, but its redistribution license requires separate inspection."
+  client_invoices:
+    status: planned_not_downloaded
+    source: "GitHub — R3n0va, Synthetic Accounting Data Generator"
+    source_url: null
+    license: MIT
+    synthetic: true
+    attribution: "R3n0va; retain the repository's MIT notice and generator provenance."
+    expected_files:
+      - business_invoice.csv
+      - payment.csv
+      - bank_transaction.csv
+      - reconciliation_match.csv
+    formats: [CSV]
+    intended_use: "Accounts-receivable/client invoice, payment, bank movement, and matching tests."
+    notes:
+      - "Normalize German-business fields for general reconciliation tests; this is not an India-specific invoice dataset."
+      - "Use the generator's provenance when creating derived records."
+  vendor_invoices:
+    status: planned_not_downloaded
+    source: "GitHub — AnujSureshkumar, Project Zero / Synthetic Indian Finance Data"
+    source_url: null
+    license: MIT
+    synthetic: true
+    attribution: "AnujSureshkumar; retain the repository's MIT notice and generator provenance."
+    expected_files:
+      - vendor_master.xlsx
+      - purchase_register.xlsx
+      - gstr2b.json
+      - invoices_pdf/
+    formats: [XLSX, JSON, PDF]
+    intended_use: "Indian GST vendor invoice reconciliation and invoice OCR."
+    notes:
+      - "The verification describes vendor GSTIN/PAN, CGST/SGST/IGST, TDS, reverse-charge cases, and purchase-register ground truth."
+      - "The PDF folder is expected to contain the first generated tax invoices."
+  payroll:
+    status: planned_not_downloaded
+    source: "GitHub — AnujSureshkumar, Project Zero / Synthetic Indian Finance Data"
+    source_url: null
+    license: MIT
+    synthetic: true
+    attribution: "AnujSureshkumar; retain the repository's MIT notice and generator provenance."
+    expected_files:
+      - salary_master.xlsx
+      - salary_register.xlsx
+      - salary_slips/
+    formats: [XLSX, PDF]
+    intended_use: "Payroll-to-bank reconciliation and salary component validation."
+    notes:
+      - "The verification describes 50 synthetic employees with PF, professional tax, TDS, and net-pay fields."
+  saas_subscriptions:
+    status: planned_not_downloaded
+    source: "DatabaseSample — Subscription SaaS Sample Database"
+    source_url: null
+    license: CC0-1.0
+    synthetic: true
+    attribution: "DatabaseSample; attribution is not required by CC0, but retain source provenance as a project convention."
+    expected_files:
+      - customers.csv
+      - subscriptions.csv
+      - invoices.csv
+      - payments.csv
+    formats: [CSV]
+    intended_use: "Recurring subscription billing, invoice, and payment reconciliation."
+    notes:
+      - "The verification describes a 30-table sample database; the listed files are the planned extraction subset."
+  employee_expenses:
+    status: planned_not_downloaded
+    source: "DatabaseSample — HR Expense and Resource Management"
+    source_url: null
+    license: CC0-1.0
+    synthetic: true
+    attribution: "DatabaseSample; attribution is not required by CC0, but retain source provenance as a project convention."
+    expected_files:
+      - employees.csv
+      - departments.csv
+      - expense_reports.csv
+      - software_licenses.csv
+    formats: [CSV]
+    intended_use: "Employee expense, approval, department, and software-license reconciliation."
+    notes:
+      - "The verification describes five tables and approximately 1,050 records."
+      - "Optional OCR resource: Corporate Expense Receipts Audit, 19 receipt/invoice images plus metadata.jsonl, MIT; inspect and record its source URL before download."

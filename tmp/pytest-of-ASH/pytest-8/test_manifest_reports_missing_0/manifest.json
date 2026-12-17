@@ -1,0 +1,1 @@
+{"provenance": {"bank_statements": {"repository": "example/source"}}, "categories": {"bank_statements": {"provenance": {"repository": "example/source", "license": "Apache-2.0"}, "files": ["bank_transactions.json", "statements.pdf"]}}}

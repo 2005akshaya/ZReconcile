@@ -1,0 +1,7 @@
+invoice_number,client_name,invoice_date,due_date,amount,currency
+TEST-C101,Northwind Studio,2026-04-03,2026-04-30,12500,INR
+TEST-C102,Amber Paper,2026-04-05,2026-04-30,8400,INR
+TEST-C103,Cedar Cloud,2026-04-08,2026-04-30,6000,INR
+TEST-C104,Maple Works,2026-04-10,2026-05-10,3750,INR
+TEST-C105,Orchid Labs,2026-04-12,2026-05-12,22800,INR
+TEST-C106,Blue Finch,2026-04-16,2026-05-16,450,USD

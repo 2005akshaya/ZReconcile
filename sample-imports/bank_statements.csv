@@ -1,0 +1,9 @@
+date,description,reference,amount,currency
+2026-04-03,Northwind Studio payment,TEST-C101,12500,INR
+2026-04-05,Amber Paper payment,TEST-C102,8400,INR
+2026-04-05,Amber Paper payment,TEST-C102,8400,INR
+2026-04-08,Cedar Cloud payment,TEST-C103,5995,INR
+2026-04-10,Maple Works deposit,DEP-775,3750,INR
+2026-04-14,Unidentified transfer,BANK-834,2761,INR
+2026-04-16,Blue Finch payment,TEST-C106,450,USD
+2026-04-18,Office rent,RENT-01,-18000,INR
