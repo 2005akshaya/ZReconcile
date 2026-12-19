@@ -39,6 +39,19 @@ class Login(Email):
     password: SecretStr
 
 
+class AccessKeyUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    access_key: SecretStr
+
+    @field_validator("access_key")
+    @classmethod
+    def validate_access_key(cls, value):
+        key = value.get_secret_value().strip()
+        if not 16 <= len(key) <= 128:
+            raise ValueError("Use an access key of 16 to 128 characters.")
+        return key
+
+
 class Signup(Login):
     name: str
     code: SecretStr
@@ -110,6 +123,21 @@ def login(payload: Login, response: Response, db=Depends(get_db)):
     response.headers["Cache-Control"] = "no-store"
     return {"token": token, "actor": user.email, "name": account.name,
             "company_id": user.company_id, "role": user.role}
+
+
+@router.post("/access-key", dependencies=[Depends(authorize)])
+def update_access_key(payload: AccessKeyUpdate, request: Request, response: Response, db=Depends(get_db)):
+    if db.info["role"] != "admin":
+        raise HTTPException(403, "Administrator access required")
+    user_id = request.scope["user_id"]
+    token = payload.access_key.get_secret_value().strip()
+    db.execute(delete(AccessKey).where(AccessKey.user_id == user_id))
+    db.add(AccessKey(user_id=user_id, digest=digest(token),
+                     expires_at=datetime.utcnow() + timedelta(days=30)))
+    log(db, "access_key_updated", "user", user_id)
+    db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return {"updated": True}
 
 
 @router.post("/logout", dependencies=[Depends(authorize)], status_code=204)

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { api, unifiedLogin, errorMessage } from '../services/api'
+import { useRef, useState } from 'react'
+import { api, unifiedLogin, updateAccessKey, errorMessage } from '../services/api'
 import './accounts.css'
 
 export function AccessGate({children}) {
@@ -61,6 +61,42 @@ export function AccessGate({children}) {
       {!signup && <button disabled={busy} onClick={() => switchTo('signup')}>Employee sign up</button>}
     </div>
   </section></main>
+}
+
+export function AccessKeyControl() {
+  const dialog = useRef(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [saved, setSaved] = useState(false)
+
+  async function submit(event) {
+    event.preventDefault()
+    const value = new FormData(event.currentTarget).get('accessKey')
+    setBusy(true)
+    setError('')
+    setSaved(false)
+    try {
+      await updateAccessKey(value)
+      setSaved(true)
+      event.currentTarget.reset()
+    } catch (err) { setError(errorMessage(err)) }
+    finally { setBusy(false) }
+  }
+
+  return <>
+    <button className="button ghost" onClick={() => { setError(''); setSaved(false); dialog.current.showModal() }}>Set access key</button>
+    <dialog ref={dialog} className="access-key-dialog" aria-label="Set access key">
+      <button className="close" aria-label="Close" onClick={() => dialog.current.close()}>×</button>
+      <h2>Set your admin access key</h2>
+      <p>Choose a new key for your account. Your current key will stop working immediately.</p>
+      <form onSubmit={submit}>
+        <label>New access key<input type="password" name="accessKey" minLength={16} maxLength={128} autoComplete="new-password" required /></label>
+        {error && <div role="alert">{error}</div>}
+        {saved && <div role="status">Access key updated.</div>}
+        <button className="button" disabled={busy}>{busy ? 'Saving…' : 'Save access key'}</button>
+      </form>
+    </dialog>
+  </>
 }
 
 export function Invitations() {

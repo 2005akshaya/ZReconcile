@@ -16,3 +16,12 @@
 .account [role=status] {color:#12704e}
 .invite-box {padding:16px;background:#f1f6ff;border-radius:9px}
 .invite-box p {margin:12px 0}
+.access-key-dialog {width:min(420px,calc(100% - 28px));border:1px solid #e6ebf2;border-radius:10px;padding:24px;box-shadow:0 12px 40px rgba(17,38,68,.18)}
+.access-key-dialog::backdrop {background:rgba(7,27,53,.35)}
+.access-key-dialog h2 {font:700 18px Manrope;margin:0 0 8px;color:#1f324e}
+.access-key-dialog p {font-size:12px}
+.access-key-dialog form {display:grid;gap:14px;margin-top:18px}
+.access-key-dialog label {display:grid;gap:8px;font-weight:600;font-size:13px}
+.access-key-dialog input {border:1px solid #c8d5e7;border-radius:8px;padding:11px}
+.access-key-dialog [role=alert] {color:#a33d45;font-size:12px}
+.access-key-dialog [role=status] {color:#12704e;font-size:12px}

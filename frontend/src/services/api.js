@@ -51,6 +51,13 @@ export async function unifiedLogin({ email, credential }) {
   return signIn(value)
 }
 
+export async function updateAccessKey(value) {
+  const accessKey = value.trim()
+  await api.post('/auth/access-key', { access_key: accessKey })
+  key = accessKey
+  api.defaults.headers.common.Authorization = 'Bearer ' + accessKey
+}
+
 export async function signOut() {
   if (identity?.name) {
     try { await api.post('/auth/logout') } catch { /* Clear local state even if offline. */ }

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { identity, signOut, api, getOrFallback, endpoints, streamCopilot } from './services/api'
-import { Invitations } from './pages/Accounts'
+import { AccessKeyControl, Invitations } from './pages/Accounts'
 import Imports from './pages/Imports'
 import { useLiveData, ApprovalCenter, AutomationCenter, InvoiceIntelligence, RealtimeBridge, ReconciliationPage, ReportsAndAudit, RiskAnalytics, RulesAndRates } from './pages/WorkflowPages'
 
@@ -96,7 +96,7 @@ function Shell({ children }) {
     </aside>
     <main className="main">
       <header><button className="mobile-menu" aria-label="Menu" aria-expanded={collapsed} onClick={() => setCollapsed(!collapsed)}>☰</button><div><p className="eyebrow">Workspace / {titleMap[location.pathname] || 'Overview'}</p><h1>{titleMap[location.pathname] || 'Overview'}</h1></div>
-        <div className="header-actions"><Tools /><span className="user">{identity.name || identity.actor} · {identity.role}</span><button className="button ghost" onClick={signOut}>Sign out</button></div>
+        <div className="header-actions"><Tools />{identity.role === 'admin' && <AccessKeyControl />}<span className="user">{identity.name || identity.actor} · {identity.role}</span><button className="button ghost" onClick={signOut}>Sign out</button></div>
       </header>
       <div className="content">{children}</div>
     </main>
