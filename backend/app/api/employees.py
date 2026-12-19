@@ -130,7 +130,7 @@ def update_access_key(payload: AccessKeyUpdate, request: Request, response: Resp
     if db.info["role"] != "admin":
         raise HTTPException(403, "Administrator access required")
     user_id = request.scope["user_id"]
-    token = payload.access_key.get_secret_value().strip()
+    token = payload.access_key.strip()
     db.execute(delete(AccessKey).where(AccessKey.user_id == user_id))
     db.add(AccessKey(user_id=user_id, digest=digest(token),
                      expires_at=datetime.utcnow() + timedelta(days=30)))

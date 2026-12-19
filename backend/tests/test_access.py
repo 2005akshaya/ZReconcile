@@ -4,6 +4,7 @@ from sqlalchemy.orm import sessionmaker
 from starlette.websockets import WebSocketDisconnect
 from app.main import app
 from app.core.database import get_db
+from app.core.database import SessionLocal
 from app.manage import issue
 from app.models import Company
 from app.services import realtime
@@ -48,6 +49,18 @@ def test_anonymous_and_origin_controls(key):
         with client.websocket_connect("/api/ws") as socket:
             socket.send_text("invalid")
             socket.receive_json()
+
+
+def test_admin_can_update_own_access_key():
+    with SessionLocal() as session:
+        token = issue(session, "rotate@example.test", 1, "admin")
+    client = TestClient(app, headers=auth(token))
+    replacement = "admin-self-managed-key-2026"
+    response = client.post("/api/auth/access-key", json={"access_key": replacement})
+    assert response.status_code == 200 and response.json() == {"updated": True}
+    assert client.get("/api/me").status_code == 401
+    replacement_client = TestClient(app, headers=auth(replacement))
+    assert replacement_client.get("/api/me").json()["role"] == "admin"
 
 
 def test_two_companies_and_roles(db, monkeypatch):
