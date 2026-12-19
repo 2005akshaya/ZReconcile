@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api, signIn, employeeLogin, errorMessage } from '../services/api'
+import { api, unifiedLogin, errorMessage } from '../services/api'
 import './accounts.css'
 
 export function AccessGate({children}) {
@@ -10,7 +10,6 @@ export function AccessGate({children}) {
   const [email, setEmail] = useState('')
   const [registered, setRegistered] = useState(false)
   const signup = mode === 'signup'
-  const access = mode === 'key'
 
   function switchTo(value) {
     setMode(value)
@@ -33,37 +32,33 @@ export function AccessGate({children}) {
         switchTo('login')
         setRegistered(true)
       } else {
-        if (access) await signIn(fields.accessKey.trim())
-        else await employeeLogin(fields)
+        await unifiedLogin({ email: fields.email || '', credential: fields.credential || '' })
         setActive(true)
       }
     } catch (err) {
-      setError(access && err.response?.status === 401 ? 'Invalid or expired access key.' : errorMessage(err))
+      setError(errorMessage(err))
     } finally { setBusy(false) }
   }
 
   if (active) return children
   return <main className="access-shell"><section className="card account">
     <div className="account-brand"><span className="brand-mark">Z</span>Z-Reconcile</div>
-    <h1>{signup ? 'Employee sign up' : access ? 'Access key sign in' : 'Employee login'}</h1>
-    <p>{signup ? 'Use the invitation from your workspace administrator.' : 'Sign in to your financial workspace. Refreshing the page signs you out.'}</p>
+    <h1>{signup ? 'Employee sign up' : 'Sign in to Z-Reconcile'}</h1>
+    <p>{signup ? 'Use the invitation from your workspace administrator.' : 'One login for every account. Employees use email and password; administrators and reviewers use their access key.'}</p>
     <form key={mode} onSubmit={submit}>
-      {access ? <label>Access key<input type="password" name="accessKey" autoComplete="off" required /></label> : <>
-        {signup && <label>Full name<input name="name" autoComplete="name" maxLength={100} required /></label>}
-        <label>Email<input type="email" name="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} maxLength={200} required /></label>
-        {signup && <label>Invitation code<input type="password" name="code" autoComplete="off" required /></label>}
-        <label>Password<input type="password" name="password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 15 : 1} maxLength={128} required /></label>
-        {signup && <><small>Use 15 to 128 characters. A long passphrase works well.</small>
-          <label>Confirm password<input type="password" name="confirm" autoComplete="new-password" required /></label></>}
-      </>}
+      {signup && <label>Full name<input name="name" autoComplete="name" maxLength={100} required /></label>}
+      <label>Email {signup ? '' : <small>(leave blank when using an access key)</small>}<input type="email" name="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} maxLength={200} required={signup} /></label>
+      {signup && <label>Invitation code<input type="password" name="code" autoComplete="off" required /></label>}
+      <label>{signup ? 'Password' : 'Password or access key'}<input type="password" name={signup ? 'password' : 'credential'} autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 15 : 1} maxLength={128} required /></label>
+      {signup && <><small>Use 15 to 128 characters. A long passphrase works well.</small>
+        <label>Confirm password<input type="password" name="confirm" autoComplete="new-password" required /></label></>}
       {error && <div role="alert">{error}</div>}
       {registered && <div role="status">Account created. Sign in with your password.</div>}
       <button className="button" disabled={busy}>{busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}</button>
     </form>
     <div className="account-links">
-      {mode !== 'login' && <button disabled={busy} onClick={() => switchTo('login')}>Employee login</button>}
+      {mode !== 'login' && <button disabled={busy} onClick={() => switchTo('login')}>Back to sign in</button>}
       {!signup && <button disabled={busy} onClick={() => switchTo('signup')}>Employee sign up</button>}
-      {!access && <button disabled={busy} onClick={() => switchTo('key')}>Use access key</button>}
     </div>
   </section></main>
 }

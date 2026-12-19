@@ -22,6 +22,35 @@ export async function employeeLogin(credentials) {
   return user
 }
 
+// One entry point for the login screen. Employee accounts authenticate with
+// email/password; workspace admins and reviewers authenticate with an access
+// key. The server response still decides the user's role and therefore which
+// pages they can access.
+export async function unifiedLogin({ email, credential }) {
+  const value = credential.trim()
+  if (!value) throw new Error('Enter your password or access key.')
+
+  if (email.trim()) {
+    let employeeError
+    try {
+      return await employeeLogin({ email: email.trim(), password: value })
+    } catch (error) {
+      // Only fall back for invalid employee credentials. Network failures,
+      // rate limits, and server errors should be shown instead of retried.
+      if (![400, 401, 422].includes(error.response?.status)) throw error
+      employeeError = error
+    }
+    try {
+      return await signIn(value)
+    } catch (accessError) {
+      // Keep the useful employee error when the same credential is not also
+      // an administrator/reviewer access key.
+      throw employeeError || accessError
+    }
+  }
+  return signIn(value)
+}
+
 export async function signOut() {
   if (identity?.name) {
     try { await api.post('/auth/logout') } catch { /* Clear local state even if offline. */ }
@@ -69,6 +98,7 @@ export async function uploadImport(file, category) {
 }
 export function errorMessage(error) {
   const status = error.response?.status
+  if (!error.response && error.message && !error.request) return error.message
   if (status === 429) return 'Too many requests. Wait one minute before retrying.'
   if (status === 413) return 'File too large. Choose a smaller file.'
   if (status === 403) return 'Your role does not allow this action.'
