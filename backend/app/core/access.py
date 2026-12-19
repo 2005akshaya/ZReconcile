@@ -11,6 +11,11 @@ from app.models import AccessKey, User, Company
 ORIGINS = [v.strip() for v in os.getenv(
     "ZRECONCILE_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 ).split(",") if v.strip()]
+# Keep the deployed frontend reachable even when an older Render environment
+# value does not yet include the production Vercel origin. This is an exact
+# origin, not a wildcard, so unknown sites remain blocked by CORS.
+if "https://z-reconcile.vercel.app" not in ORIGINS:
+    ORIGINS.append("https://z-reconcile.vercel.app")
 if any("*" in origin or origin == "null" for origin in ORIGINS):
     raise ValueError("Configure explicit frontend origins")
 
